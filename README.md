@@ -1,7 +1,7 @@
-# Donor flow practice repo
+# DevSecOps tabletop exercise
 
-A small, made-up slice of our server and its Terraform, used for a practice
-incident. It isn't our production code, and you don't need to run it.
+A small example based on our donor flow, for us to review together during the
+interview. It isn't our production code, and you don't need to run it.
 
 | Path | What it is |
 | --- | --- |
