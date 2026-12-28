@@ -3,7 +3,7 @@ resource "aws_elasticache_replication_group" "main" {
   description          = "Saved pages, donor logins and job queues"
   engine               = "redis"
   engine_version       = "7.1"
-  node_type            = "cache.t4g.small"
+  node_type            = "cache.t4g.medium"
   num_cache_clusters   = 2
   parameter_group_name = aws_elasticache_parameter_group.main.name
   subnet_group_name    = var.subnet_group_name
@@ -22,8 +22,8 @@ resource "aws_elasticache_parameter_group" "main" {
 
   parameter {
     name = "maxmemory-policy"
-    # When full, refuse new data and delete nothing.
-    value = "noeviction"
+    # When full, delete the least recently used keys.
+    value = "allkeys-lru"
   }
 }
 
