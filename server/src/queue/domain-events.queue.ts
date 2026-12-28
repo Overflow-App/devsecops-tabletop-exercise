@@ -6,7 +6,7 @@ export const domainEvents = new Queue("domain_events", {
   connection: redis,
   defaultJobOptions: {
     attempts: 3,
-    // Keep finished jobs for 4 hours, so we can debug them.
-    removeOnComplete: { age: 4 * 60 * 60 },
+    // Keep finished jobs for 1 hour, so Redis doesn't fill up.
+    removeOnComplete: { age: 60 * 60 },
   },
 });
